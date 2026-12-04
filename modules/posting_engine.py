@@ -46,7 +46,7 @@ class PostingEngine:
         media = unit.get("cloud_media") or unit.get("media") or {}
         video_url = media.get("youtube_video_url") or media.get("video_walkthrough_url", "N/A")
         photos_folder = media.get("google_drive_photos_folder") or media.get("photos_dir", "N/A")
-        intake_form = unit.get("intake_form_url") or "https://forms.gle/UZSrP8PUSh9GsdLX8"
+        intake_form = unit.get("intake_form_url") or "https://315kentstreet.ca/#apply"
 
         content = f"""# Rental Listing Packet: {unit['name']}
 **Property Address**: {unit['address']['street']}, {unit['address']['city']}, {unit['address']['region']}

@@ -7,7 +7,7 @@ Replicated authentically from owner's standard 315 Kent Street listing template.
 
 from typing import Dict, Any
 
-DEFAULT_INTAKE_FORM_URL = "https://forms.gle/UZSrP8PUSh9GsdLX8"
+DEFAULT_INTAKE_FORM_URL = "https://315kentstreet.ca/#apply"
 BUILDING_EXTERIOR_FOLDER = "https://drive.google.com/drive/folders/1kll_JpcjeQ3KHYk8WtLOjuFmH2BI9CyO"
 BUILDING_EXTERIOR_PHOTO = "Screenshot 2026-09-10 12.54.46 PM.png"
 MASTER_DRIVE_FOLDER = "https://drive.google.com/drive/folders/1TAeTgXcOFydiAh6xYD7hBCZ0oAjXrqTt"
@@ -176,7 +176,7 @@ def generate_zumper_listing(unit: Dict[str, Any]) -> Dict[str, str]:
 
     # Zumper automated URL filter bypass
     base_desc = generate_standard_description(unit, include_emojis=False)
-    zumper_safe_form = "forms . gle / UZSrP8PUSh9GsdLX8 (copy into browser, remove spaces)"
+    zumper_safe_form = "315kentstreet . ca / #apply (copy into browser, remove spaces)"
     zumper_desc = base_desc.replace(media_info["intake_form"], zumper_safe_form)
     zumper_desc = zumper_desc.replace(
         "We will contact qualified candidates for a showing. DO NOT EMAIL, USE THE FORM PLEASE.",

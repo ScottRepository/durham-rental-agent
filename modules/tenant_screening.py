@@ -7,7 +7,7 @@ from typing import Dict, Any, List
 from urllib.parse import quote
 
 LANDLORD_EMAIL = "315kentstreet@gmail.com"
-INTAKE_FORM_URL = "https://forms.gle/UZSrP8PUSh9GsdLX8"
+INTAKE_FORM_URL = "https://315kentstreet.ca/#apply"
 
 
 def analyze_tenant_application(applicant: Dict[str, Any], unit: Dict[str, Any]) -> Dict[str, Any]:
