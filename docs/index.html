@@ -2011,7 +2011,7 @@
             "smoking_policy": "No Marijuana Growing / No Smoking of any kind in unit",
             "intake_form_url": "https://315kentstreet.ca/#apply",
             "cloud_media": {
-                  "youtube_video_url": "https://www.youtube.com/watch?v=Y4_7Kd_KESA",
+                  "youtube_video_url": "https://youtu.be/D2rC7neZMA0",
                   "google_drive_photos_folder": "https://drive.google.com/drive/folders/16WDhx0E49w5yOTlmhJQg6cTi15e_ZkOU",
                   "building_exterior_folder": "https://drive.google.com/drive/folders/1kll_JpcjeQ3KHYk8WtLOjuFmH2Bl9Cy0",
                   "building_exterior_photo": "Screenshot 2026-09-10 12.54.46 PM.png",
@@ -4015,11 +4015,11 @@ We will contact qualified candidates for a showing. DO NOT EMAIL, USE THE FORM P
           if (parsed.price) price = parsed.price;
           if (parsed.beds) beds = parsed.beds;
           if (parsed.avail) avail = parsed.avail;
-          if (parsed.video) video = parsed.video;
+          if (parsed.video) video = parsed.video.replace("https://www.youtube.com/watch?v=Y4_7Kd_KESA", "https://youtu.be/D2rC7neZMA0");
         } catch(e) {}
       }
 
-      let description = (savedDesc ? savedDesc.replaceAll("https://forms.gle/UZSrP8PUSh9GsdLX8", "https://315kentstreet.ca/#apply") : null) || getStandardMasterTemplate(unit, price, avail);
+      let description = (savedDesc ? savedDesc.replaceAll("https://forms.gle/UZSrP8PUSh9GsdLX8", "https://315kentstreet.ca/#apply").replaceAll("https://www.youtube.com/watch?v=Y4_7Kd_KESA", "https://youtu.be/D2rC7neZMA0") : null) || getStandardMasterTemplate(unit, price, avail);
 
       return { title, price, beds, avail, video, description, isCustom: Boolean(savedMeta || savedDesc) };
     }
@@ -4833,7 +4833,7 @@ function renderPlatformsDirectory() {
       }
 
       // Media Links
-      const videoUrl = (queueUnitData.cloud_media && queueUnitData.cloud_media.youtube_video_url) || "https://www.youtube.com/watch?v=Y4_7Kd_KESA";
+      const videoUrl = (queueUnitData.cloud_media && queueUnitData.cloud_media.youtube_video_url) || "https://youtu.be/D2rC7neZMA0";
       const videoLinkElem = document.getElementById('queueVerifyVideoLink');
       if (videoLinkElem) {
         videoLinkElem.href = videoUrl;
