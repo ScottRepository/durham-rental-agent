@@ -4663,9 +4663,9 @@ function renderPlatformsDirectory() {
       const clean = raw
         .replace(/https?:\/\/\S+/gi, '')
         .replace(/(?:forms\s*\.\s*gle\s*\/\s*\S+|315kentstreet\s*\.\s*ca\s*\/\s*#?apply)(\s*\([^)]+\))?/gi, '')
-        .replace(/FILL OUT FORM TO SET SHOWING DATE\/TIME:/gi, '📩 COMMENT "INTERESTED" or MESSAGE ME directly for the showing request form & video tour!')
-        .replace(/🎥 YouTube Walkthrough Tour.*?:/gi, '🎥 Video Walkthrough Tour available — comment or DM me and I will send it right over!')
-        .replace(/We will contact qualified candidates for a showing\. DO NOT EMAIL, USE THE FORM PLEASE\./gi, 'We will message qualified candidates right away with our quick pre-screening form to book a showing!')
+        .replace(/FILL OUT FORM TO SET SHOWING DATE\/TIME:/gi, '📩 MESSAGE ME directly for the showing request form & video walkthrough tour!')
+        .replace(/🎥 YouTube Walkthrough Tour.*?:/gi, '🎥 Video Walkthrough Tour available — message me and I will send it right over!')
+        .replace(/We will contact qualified candidates for a showing\. DO NOT EMAIL, USE THE FORM PLEASE\./gi, 'Send me a message and I will reply with our quick showing request form right away!')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
       copyToClipboard(clean, btnElem);

@@ -270,25 +270,31 @@ def generate_facebook_groups_listing(unit: Dict[str, Any]) -> Dict[str, str]:
     title = f"FOR RENT: {beds} Bed {baths} Bath — {unit['name']} | Whitby Central (${price}/mo)"
 
     raw_desc = generate_standard_description(unit, include_emojis=True)
-    # Strip all URLs (http/https/forms.gle/youtube.com) and replace with Comment/DM CTAs
+    # Strip all URLs (http/https/forms.gle/youtube.com) and replace with DM-only CTAs
     clean_desc = re.sub(r'https?://\S+', '', raw_desc)
     clean_desc = clean_desc.replace(
         "FILL OUT FORM TO SET SHOWING DATE/TIME:",
-        "📩 COMMENT \"INTERESTED\" or MESSAGE ME directly for the showing request form & video tour!"
+        "📩 MESSAGE ME directly for the showing request form & video walkthrough tour!"
     )
     clean_desc = clean_desc.replace(
         "🎥 YouTube Walkthrough Tour (Model Suite / Similar Finishes):",
-        "🎥 Video Walkthrough Tour available — message me or comment below and I will send it right over!"
+        "🎥 Video Walkthrough Tour available — message me and I will send it right over!"
     )
     clean_desc = clean_desc.replace(
         "🎥 YouTube Walkthrough Tour:",
-        "🎥 Video Walkthrough Tour available — message me or comment below and I will send it right over!"
+        "🎥 Video Walkthrough Tour available — message me and I will send it right over!"
     )
     clean_desc = clean_desc.replace(
         "We will contact qualified candidates for a showing. DO NOT EMAIL, USE THE FORM PLEASE.",
-        "We will message qualified candidates right away with the quick pre-screening form to book a showing!"
+        "Send me a message and I will reply with our quick showing request form right away!"
     )
     clean_desc = re.sub(r'\n{3,}', '\n\n', clean_desc).strip()
+
+    dm_reply = (
+        f"Hi! Thanks for your interest in {unit['name']} (315 Kent Street, Whitby). "
+        f"You can watch the video walkthrough tour ({media_info['video_url']}) and request a private showing using our quick online form here: "
+        f"{media_info['intake_form']} — We review submissions daily and will reach out to confirm a showing time!"
+    )
 
     return {
         "platform": "Facebook Groups (Link-Free)",
@@ -298,6 +304,7 @@ def generate_facebook_groups_listing(unit: Dict[str, Any]) -> Dict[str, str]:
         "bathrooms": baths,
         "sqft": _fmt_num(specs.get('sqft', 800)),
         "description": clean_desc,
+        "auto_reply_message": dm_reply,
         "drive_folder": media_info['drive_folder'],
         "intake_form": media_info['intake_form']
     }

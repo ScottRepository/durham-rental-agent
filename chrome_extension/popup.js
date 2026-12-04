@@ -4,6 +4,7 @@ let detectedPlatform = "facebook";
 
 function detectPlatformFromUrl(url = "") {
   const u = url.toLowerCase();
+  if (u.includes("messenger.com") || u.includes("facebook.com/messages")) return "messenger";
   if (u.includes("facebook.com/groups")) return "facebook_groups";
   if (u.includes("kijiji.ca")) return "kijiji";
   if (u.includes("zumper.com")) return "zumper";
@@ -14,7 +15,7 @@ function detectPlatformFromUrl(url = "") {
 function getPayloadForPlatform(pkg, plat) {
   if (!pkg) return null;
   if (plat === "facebook") return Object.assign({ unit_id: pkg.unit_id }, pkg.facebook_marketplace);
-  if (plat === "facebook_groups") return Object.assign({ unit_id: pkg.unit_id }, pkg.facebook_groups || pkg.facebook_marketplace);
+  if (plat === "facebook_groups" || plat === "messenger") return Object.assign({ unit_id: pkg.unit_id }, pkg.facebook_groups || pkg.facebook_marketplace);
   return Object.assign({ unit_id: pkg.unit_id }, pkg[plat] || pkg.facebook_marketplace);
 }
 
@@ -88,9 +89,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const pl = getPayloadForPlatform(currentPackage, detectedPlatform);
     copyText(pl?.description, "Description");
   });
-  document.getElementById("copyVideoBtn").addEventListener("click", () => {
-    const pl = getPayloadForPlatform(currentPackage, detectedPlatform);
-    copyText(pl?.virtual_tour_url || pl?.youtube_video_url || pl?.video_link, "YouTube URL");
+  document.getElementById("copyDmReplyBtn").addEventListener("click", () => {
+    const pl = getPayloadForPlatform(currentPackage, "facebook_groups");
+    copyText(pl?.auto_reply_message, "DM Auto-Reply");
   });
   document.getElementById("copyFbGroupBtn").addEventListener("click", () => {
     const pl = getPayloadForPlatform(currentPackage, "facebook_groups");

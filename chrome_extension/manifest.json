@@ -7,6 +7,7 @@
   "host_permissions": [
     "http://localhost:8000/*",
     "https://*.facebook.com/*",
+    "https://*.messenger.com/*",
     "https://*.kijiji.ca/*",
     "https://*.zumper.com/*",
     "https://*.rentals.ca/*"

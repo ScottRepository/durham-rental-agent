@@ -32,13 +32,16 @@ window.__kentStAutoFill = function(payload, platform) {
   const cleanPrice = String(payload.price || '').replace(/[^0-9]/g, '');
   const videoUrl = payload.virtual_tour_url || payload.youtube_video_url || payload.video_link || '';
 
-  if (platform === 'facebook_groups') {
+  if (platform === 'facebook_groups' || platform === 'messenger') {
     const boxes = Array.from(document.querySelectorAll('div[role="textbox"][contenteditable="true"]'));
     const visibleBox = boxes.reverse().find(b => b.offsetParent !== null);
+    const textToInsert = platform === 'messenger'
+      ? (payload.auto_reply_message || payload.description || '')
+      : (payload.description || '');
     if (visibleBox) {
       visibleBox.focus();
       document.execCommand('selectAll', false, null);
-      document.execCommand('insertText', false, payload.description || '');
+      document.execCommand('insertText', false, textToInsert);
       visibleBox.dispatchEvent(new Event('input', { bubbles: true }));
       filledCount++;
     }
