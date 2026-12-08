@@ -353,8 +353,8 @@ def update_posting_status(unit_id: str, platform: str, status: str, external_url
     finally:
         conn.close()
 
-def update_unit_master_content(unit_id: str, title: str = None, price: float = None, avail_date: str = None, description: str = None, db_path: Path = DB_PATH) -> bool:
-    """Updates the unit's master listing copy so all platforms pull from the same single source of truth."""
+def update_unit_master_content(unit_id: str, title: str = None, price: float = None, avail_date: str = None, description: str = None, video_url: str = None, db_path: Path = DB_PATH) -> bool:
+    """Updates the unit's master listing copy and video URL so all platforms pull from the same single source of truth."""
     conn = get_connection(db_path)
     cur = conn.cursor()
     now = datetime.now().isoformat()
@@ -369,6 +369,12 @@ def update_unit_master_content(unit_id: str, title: str = None, price: float = N
         updated_at = ?
     WHERE id = ?
     """, (title, price, price, avail_date, avail_date, description, now, unit_id))
+
+    if video_url:
+        cur.execute("UPDATE media SET web_url = ? WHERE unit_id = ? AND media_type = 'video'", (video_url, unit_id))
+        if cur.rowcount == 0:
+            cur.execute("INSERT INTO media (unit_id, media_type, web_url, caption, sort_order) VALUES (?, 'video', ?, 'YouTube Walkthrough Video', 0)", (unit_id, video_url))
+
     conn.commit()
     conn.close()
     return True

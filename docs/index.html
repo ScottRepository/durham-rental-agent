@@ -1926,13 +1926,13 @@
             "smoking_policy": "No Marijuana Growing / No Smoking of any kind in unit",
             "intake_form_url": "https://315kentstreet.ca/#apply",
             "cloud_media": {
-                  "youtube_video_url": "https://www.youtube.com/watch?v=TxRy1OvaRZo",
+                  "youtube_video_url": "https://youtu.be/XjyfpmINII4",
                   "google_drive_photos_folder": "https://drive.google.com/drive/folders/1fSz-DPJ8HVOXI33BdZNHNkXahriMmI2v",
                   "building_exterior_folder": "https://drive.google.com/drive/folders/1kll_JpcjeQ3KHYk8WtLOjuFmH2Bl9Cy0",
                   "building_exterior_photo": "Copy of Screenshot 2026-09-10 12.54.46 PM.png",
                   "include_building_exterior": true
             },
-            "notes": "Lower Level Unit 2 is half above ground and half below. Generous natural daylight and comfortable layout. Sister lower-level video walkthrough available while Unit 2 video is being filmed.",
+            "notes": "Lower Level Unit 2 is half above ground and half below. Generous natural daylight and comfortable layout.",
             "photos": [
                   {
                         "url": "https://drive.google.com/drive/folders/1kll_JpcjeQ3KHYk8WtLOjuFmH2Bl9Cy0",
@@ -1987,7 +1987,7 @@
                   "parking_spots": 1
             },
             "financials": {
-                  "target_rent": 2075,
+                  "target_rent": 2025,
                   "currency": "CAD",
                   "utilities_included": [
                         "Heat",
@@ -2159,7 +2159,7 @@
                   "parking_spots": 1
             },
             "financials": {
-                  "target_rent": 2075,
+                  "target_rent": 2025,
                   "currency": "CAD",
                   "utilities_included": [
                         "Heat",
@@ -2243,7 +2243,7 @@
                   "parking_spots": 1
             },
             "financials": {
-                  "target_rent": 2075,
+                  "target_rent": 2025,
                   "currency": "CAD",
                   "utilities_included": [
                         "Heat",
@@ -3950,7 +3950,7 @@
       if (unit.id === "unit_1") {
         unitBullet = "* Lower Level Unit 1 is half above ground and half below. Lots of light\n* The second bedroom is smaller so it would be suitable for an office, spare bedroom, small bedroom or den.";
       } else if (unit.id === "unit_2") {
-        unitBullet = "* Lower Level Unit 2 is half above ground and half below. Generous natural daylight and comfortable layout.\n* Video walkthrough of sister lower-level suite available to preview layout/finishes while Unit 2 video is filmed this Friday.";
+        unitBullet = "* Lower Level Unit 2 is half above ground and half below. Generous natural daylight and comfortable layout.";
       } else if (unit.id === "unit_3") {
         unitBullet = "* Upper Level Unit 3 features a private walkout balcony overlooking the property grounds.\n* Full 2 bedroom layout with spacious living room.";
       } else if (unit.id === "unit_4") {
@@ -3963,9 +3963,7 @@
         unitBullet = `* ${unit.notes || 'Well-maintained boutique apartment suite.'}`;
       }
 
-      const videoHeading = unit.id === "unit_2"
-        ? `🎥 YouTube Walkthrough Tour (Model Suite / Similar Finishes):\n${videoUrl}\n*(Unit 2 specific walkthrough video being filmed this Friday!)*`
-        : `🎥 YouTube Walkthrough Tour:\n${videoUrl}`;
+      const videoHeading = `🎥 YouTube Walkthrough Tour:\n${videoUrl}`;
 
       return `Whitby Central, Renovated 2-Bed, Great Location, Most Utilities - ${unit.name}
 
@@ -4038,6 +4036,10 @@ We will contact qualified candidates for a showing. DO NOT EMAIL, USE THE FORM P
       if (unit && meta.avail && unit.financials) {
         unit.financials.available_date = meta.avail;
       }
+      if (unit && meta.video) {
+        if (!unit.cloud_media) unit.cloud_media = {};
+        unit.cloud_media.youtube_video_url = meta.video;
+      }
 
       // Sync with server API
       try {
@@ -4049,7 +4051,8 @@ We will contact qualified candidates for a showing. DO NOT EMAIL, USE THE FORM P
             title: meta.title,
             price: numPrice,
             avail_date: meta.avail,
-            description: desc
+            description: desc,
+            video_url: meta.video
           })
         }).catch(() => {});
       } catch(e) {}

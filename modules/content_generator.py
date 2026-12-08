@@ -31,7 +31,7 @@ def get_unit_specific_bullet(unit: Dict[str, Any]) -> str:
     if uid == "unit_1":
         return "* Lower Level Unit 1 is half above ground and half below. Lots of light\n* The second bedroom is smaller so it would be suitable for an office, spare bedroom, small bedroom or den."
     elif uid == "unit_2":
-        return "* Lower Level Unit 2 is half above ground and half below. Generous natural daylight and comfortable layout.\n* Video walkthrough of sister lower-level suite available to preview layout/finishes while Unit 2 video is filmed this Friday."
+        return "* Lower Level Unit 2 is half above ground and half below. Generous natural daylight and comfortable layout."
     elif uid == "unit_3":
         return "* Upper Level Unit 3 features a private walkout balcony overlooking the property grounds.\n* Full 2 bedroom layout with spacious living room."
     elif uid == "unit_4":
@@ -65,8 +65,6 @@ def generate_standard_description(unit: Dict[str, Any], include_emojis: bool = F
     avail_intro = "immediately" if avail_date.lower() == "immediate" else f"for {avail_date}"
 
     video_section = f"🎥 YouTube Walkthrough Tour:\n{video_link}"
-    if unit.get("id") == "unit_2":
-        video_section = f"🎥 YouTube Walkthrough Tour (Model Suite / Similar Finishes):\n{video_link}\n*(Unit 2 specific walkthrough video being filmed this Friday!)*"
 
     desc = f"""Whitby Central, Renovated 2-Bed, Great Location, Most Utilities - {unit_label}
 

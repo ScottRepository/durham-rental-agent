@@ -335,7 +335,8 @@ class AgentAPIHandler(http.server.SimpleHTTPRequestHandler):
                 title=data.get("title"),
                 price=data.get("price"),
                 avail_date=data.get("avail_date"),
-                description=data.get("description")
+                description=data.get("description"),
+                video_url=data.get("video_url")
             )
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
